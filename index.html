@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Christmas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:
+        radial-gradient(circle at center, rgba(255,255,255,0.05), transparent 60%),
+        radial-gradient(circle at top, #0f1f33 0%, #020409 70%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial,sans-serif;
+    color:#eaeaea;
+    overflow:hidden;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle, transparent 60%, rgba(0,0,0,.6));
+    pointer-events:none;
+}
+
+.container{
+    text-align:center;
+    animation:sway 12s ease-in-out infinite;
+    transform-origin:bottom center;
+}
+
+@keyframes sway{
+    0%,100%{transform:rotate(0deg)}
+    50%{transform:rotate(.3deg)}
+}
+
+h1{
+    margin-top:32px;
+    font-weight:300;
+    letter-spacing:3px;
+    opacity:0;
+    animation:fadeIn 2.5s ease forwards 2s;
+}
+
+@keyframes fadeIn{to{opacity:1}}
+
+svg{
+    width:340px;
+    filter:drop-shadow(0 30px 60px rgba(0,0,0,.9));
+}
+
+.tree{fill:url(#treeGradient)}
+.garland{fill:none;stroke:url(#goldGradient);stroke-width:2.4;opacity:.75}
+
+.ornament{
+    fill:url(#ornamentGradient);
+    animation:glow 7s ease-in-out infinite;
+}
+
+@keyframes glow{
+    0%,100%{opacity:.6}
+    50%{opacity:1}
+}
+
+.light{
+    fill:#f5e2a8;
+    opacity:.3;
+    animation:pulse 4.5s ease-in-out infinite;
+}
+
+.light:nth-child(even){animation-delay:2s}
+
+@keyframes pulse{
+    0%,100%{opacity:.25}
+    50%{opacity:.95}
+}
+
+.snow{
+    position:fixed;
+    top:-10px;
+    width:2px;
+    height:2px;
+    background:white;
+    opacity:.3;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{to{transform:translateY(110vh)}}
+
+/* CLICK TEXT */
+#clickText{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.2rem;
+    letter-spacing:2px;
+    background:rgba(0,0,0,.35);
+    backdrop-filter:blur(2px);
+    cursor:pointer;
+    z-index:9999;
+    animation:blink 1.6s ease-in-out infinite;
+}
+
+@keyframes blink{
+    0%,100%{opacity:.6}
+    50%{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div id="clickText">CLICK ANYWHERE</div>
+
+<div class="container">
+<svg viewBox="0 0 340 480" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="treeGradient" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#1f7a4f"/>
+<stop offset="55%" stop-color="#134d33"/>
+<stop offset="100%" stop-color="#081f15"/>
+</linearGradient>
+
+<linearGradient id="goldGradient">
+<stop offset="0%" stop-color="#6e5520"/>
+<stop offset="50%" stop-color="#f1d58a"/>
+<stop offset="100%" stop-color="#6e5520"/>
+</linearGradient>
+
+<radialGradient id="ornamentGradient" cx="30%" cy="30%">
+<stop offset="0%" stop-color="#fff"/>
+<stop offset="45%" stop-color="#c62828"/>
+<stop offset="100%" stop-color="#6b0f0f"/>
+</radialGradient>
+</defs>
+
+<path class="tree" d="
+M170 20
+C125 80, 90 120, 50 165
+C95 165, 120 165, 145 165
+C100 210, 65 255, 40 300
+C90 300, 120 300, 145 300
+C105 345, 80 390, 70 440
+L270 440
+C260 390, 235 345, 195 300
+C220 300, 250 300, 300 300
+C275 255, 240 210, 195 165
+C220 165, 245 165, 290 165
+C250 120, 215 80, 170 20"/>
+
+<path class="garland" d="M90 190 C150 210 200 210 250 190"/>
+<path class="garland" d="M70 260 C145 290 215 290 280 260"/>
+<path class="garland" d="M95 340 C165 375 215 375 255 340"/>
+
+<circle class="ornament" cx="150" cy="225" r="6"/>
+<circle class="ornament" cx="205" cy="260" r="6"/>
+<circle class="ornament" cx="130" cy="310" r="6"/>
+<circle class="ornament" cx="220" cy="350" r="6"/>
+
+<circle class="light" cx="170" cy="115" r="3"/>
+<circle class="light" cx="130" cy="155" r="3"/>
+<circle class="light" cx="210" cy="155" r="3"/>
+<circle class="light" cx="110" cy="215" r="3"/>
+<circle class="light" cx="230" cy="215" r="3"/>
+<circle class="light" cx="170" cy="280" r="3"/>
+<circle class="light" cx="150" cy="360" r="3"/>
+<circle class="light" cx="200" cy="360" r="3"/>
+
+<rect x="155" y="440" width="30" height="40" fill="#3b2415"/>
+</svg>
+
+<h1>Happy Christmas, Beautiful</h1>
+</div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/11/21/audio_8b7b8e7c94.mp3">
+</audio>
+
+<audio id="bell">
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_9d8c41c66c.mp3">
+</audio>
+
+<script>
+// snow
+for(let i=0;i<28;i++){
+    const s=document.createElement("div");
+    s.className="snow";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=(10+Math.random()*16)+"s";
+    document.body.appendChild(s);
+}
+
+// sound
+const music=document.getElementById("music");
+const bell=document.getElementById("bell");
+const clickText=document.getElementById("clickText");
+
+music.volume=0.25;
+bell.volume=0.4;
+
+let unlocked=false;
+
+function unlock(){
+    if(unlocked) return;
+    unlocked=true;
+
+    music.play();
+
+    setInterval(()=>{
+        bell.currentTime=0;
+        bell.play();
+    },4500);
+
+    clickText.remove();
+
+    document.removeEventListener("click",unlock);
+    document.removeEventListener("keydown",unlock);
+    document.removeEventListener("touchstart",unlock);
+}
+
+document.addEventListener("click",unlock);
+document.addEventListener("keydown",unlock);
+document.addEventListener("touchstart",unlock);
+</script>
+
+</body>
+</html>
